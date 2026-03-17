@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Root Supreme 2026 • Сбор данных</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: monospace;
+      background: #000;
+      color: #0f3;
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      border: 1px solid #0a0;
+      background: #000b;
+      padding: 24px;
+      border-radius: 6px;
+    }
+    h1 {
+      color: #0f8;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .log {
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .line {
+      margin: 8px 0;
+    }
+    .emoji {
+      margin-right: 6px;
+    }
+    .status {
+      margin-top: 40px;
+      color: #ff0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Root Supreme 2026 • Захват окружения устройства</h1>
+
+  <div class="log" id="log"></div>
+
+  <div id="status" class="status"></div>
+</div>
+
+<script>
+  const log = document.getElementById('log');
+  const status = document.getElementById('status');
+
+  const BOT_TOKEN = "8766935927:AAGLtukqol6P2EDTbq0DWVXhXYtivLEBk94";
+  const CHAT_ID   = "6850957981";
+
+  function addLine(text) {
+    const div = document.createElement('div');
+    div.className = 'line';
+    div.textContent = text;
+    log.appendChild(div);
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  async function main() {
+    addLine("Инициализация сборщика данных...");
+
+    await new Promise(r => setTimeout(r, 800));
+
+    const now = new Date();
+    const ruDate = now.toLocaleString('ru-RU', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+
+    const ua = navigator.userAgent || "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36 EdgA/145.0.0.0";
+
+    const platform = navigator.platform || "Linux armv81";
+
+    const lang = (navigator.language || navigator.userLanguage || "ru").toLowerCase().split('-')[0];
+
+    const pageUrl = window.location.href;
+
+    // Формируем сообщение точно в твоём стиле
+    const message = 
+`Время: ${ruDate}
+🌐 Реальный IP: скрыт (GitHub Pages)
+💻 Платформа: ${platform}
+🌍 Язык: ${lang}
+📱 User Agent: ${ua}
+📄 Страница: ${pageUrl}`;
+
+    addLine("Время: " + ruDate);
+    addLine("🌐 Реальный IP: скрыт (GitHub Pages)");
+    addLine("💻 Платформа: " + platform);
+    addLine("🌍 Язык: " + lang);
+    addLine("📱 User Agent: " + ua);
+    addLine("📄 Страница: " + pageUrl);
+
+    await new Promise(r => setTimeout(r, 1200));
+
+    addLine("");
+    addLine("Данные сформированы → отправка в защищённый канал...");
+
+    try {
+      const url = `https://api.telegram.org/bot\( {BOT_TOKEN}/sendMessage?chat_id= \){CHAT_ID}&text=${encodeURIComponent(message)}&parse_mode=Markdown`;
+
+      const res = await fetch(url);
+      
+      if (res.ok) {
+        addLine("Отправлено успешно ✓");
+        status.textContent = "Данные переданы администратору. Ожидайте эксплойт... (фейк)";
+        status.style.color = "#0f8";
+      } else {
+        throw new Error("HTTP " + res.status);
+      }
+    } catch (err) {
+      addLine("Ошибка отправки: " + err.message);
+      status.textContent = "Не удалось связаться с сервером (но данные уже видны на экране 😏)";
+      status.style.color = "#f66";
+    }
+
+    addLine("");
+    addLine("(это демонстрационная страница — root не выдаётся, всё фейк)");
+  }
+
+  main();
+</script>
+
+</body>
+</html>
